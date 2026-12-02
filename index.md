@@ -18,7 +18,6 @@ Web pages from PhD courses and projects 1997–2001, recovered from the Internet
 
 CDISC's pilot study definition (USDM v4), read through the usdm-rdf JSON-LD context and drawn as one interactive 3D graph. Two more pages bring published files together step by step: ICH M11, USDM v4, the HL7 and CDISC mappings, and the study. The last page reads a protocol out of the graph. October 2026.
 
-- [The CDISC Pilot study as one graph](https://kerfors.github.io/usdm-one-graph/)
-- [ICH M11 and USDM, coming together](https://kerfors.github.io/usdm-one-graph/m11/)
-- [The CDISC Pilot as an ICH M11 protocol](https://kerfors.github.io/usdm-one-graph/m11/protocol.html)
-- Code and data in its own repo, [kerfors/usdm-one-graph](https://github.com/kerfors/usdm-one-graph)
+- [The CDISC Pilot study as one graph](usdm-one-graph/)
+- [ICH M11 and USDM, coming together](usdm-one-graph/m11/)
+- [The CDISC Pilot as an ICH M11 protocol](usdm-one-graph/m11/protocol.html)

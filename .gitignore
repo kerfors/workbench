@@ -1,2 +1,5 @@
 .DS_Store
 __pycache__/
+usdm-one-graph/m11/downloads/
+usdm-one-graph/m11/graph.json
+usdm-one-graph/m11/protocol.json

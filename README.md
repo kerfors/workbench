@@ -11,3 +11,4 @@ Personal projects, in Swedish, are in [sidospar](https://github.com/kerfors/sido
 | --- | --- |
 | `linkedin-graph/` | My LinkedIn export as an RDF graph, after Kingsley Idehen's recipe. Only the generator (`build_graph.py`) and an overview without other people's names; the graph and the export stay local. |
 | `hemsidor-1997-2004/` | My home pages from the Viktoria Institute, PhD courses and projects, recovered from the Internet Archive (`python3 fetch.py`, then `python3 generate.py`). In Swedish. |
+| `spinner-verbs/` | Claude Code's spinner verbs with Swedish translations, read from the npm package (`extract_verbs.py`, then `build_page.py`). A weekly GitHub Action opens an issue when the list changes. |

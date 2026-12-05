@@ -103,10 +103,10 @@ The done verbs are in past tense. ✱ marks a word that is invented, ° a noun o
 turned into a verb. That classification is mine, not a dictionary's.
 <span class="li">in</span> marks the eight words I used in a LinkedIn post.</p>
 
-<h2>While working</h2>
+<h2>Working verbs: while Claude works</h2>
 {table(working, rows)}
 
-<h2>When done</h2>
+<h2>Done verbs: when a turn ends</h2>
 {table(done, rows)}
 
 <h2>How the list is kept up to date</h2>

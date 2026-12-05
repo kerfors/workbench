@@ -1,0 +1,55 @@
+name: Spinner verbs
+
+# Weekly: compare Claude Code's spinner verbs on npm with spinner-verbs/verbs.json.
+# On a change, open an issue with new and removed words. Uses only GITHUB_TOKEN.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compare with npm
+        id: compare
+        run: |
+          set +e
+          python spinner-verbs/extract_verbs.py --check > report.md
+          code=$?
+          set -e
+          cat report.md
+          if [ "$code" = "10" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "title=Spinner verbs changed: $(head -1 report.md)" >> "$GITHUB_OUTPUT"
+          elif [ "$code" != "0" ]; then
+            exit "$code"
+          fi
+
+      - name: Open issue
+        if: steps.compare.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.compare.outputs.title }}
+        run: |
+          if gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[].number' | grep -q .; then
+            echo "Issue already open: $TITLE"
+            exit 0
+          fi
+          {
+            cat report.md
+            echo
+            echo "To update: \`python spinner-verbs/extract_verbs.py\`, add the new words to \`translations.csv\`, then \`python spinner-verbs/build_page.py\`."
+          } > body.md
+          gh issue create --title "$TITLE" --body-file body.md

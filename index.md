@@ -2,6 +2,12 @@
 
 Work in my professional field: clinical trial data, standards and Linked Data. Personal projects, in Swedish, are in [Sidospår](https://kerfors.github.io/sidospar/). [Kerstin Forsberg](https://kerfors.github.io/)
 
+## Claude Code's spinner verbs, in Swedish
+
+The words Claude Code shows while it works, taken from the program itself and translated into Swedish. A weekly check tells me when the list changes. December 2026.
+
+- [Claude Code's spinner verbs, in Swedish](spinner-verbs/)
+
 ## My LinkedIn as a knowledge graph
 
 Kingsley Idehen suggested on LinkedIn that you export your LinkedIn data and let an AI agent turn it into an RDF graph. I tried it on my own export: an overview of what the graph can answer, where other people are counted but not named. The graph itself stays on my computer, November 2026.

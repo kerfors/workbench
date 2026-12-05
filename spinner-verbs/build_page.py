@@ -15,6 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = "https://github.com/kerfors/workbench/tree/main/spinner-verbs"
 MARKS = {"invented": "✱", "verbed": "°", "": ""}
+MARK_TITLES = {"invented": "påhittat ord", "verbed": "substantiv eller adjektiv gjort till verb"}
 
 
 def load():
@@ -33,14 +34,14 @@ def load():
 
 def table(words, rows):
     out = ['<div class="tw"><table>',
-           "<thead><tr><th>English</th><th lang=\"sv\">Svenska</th><th>Note</th></tr></thead><tbody>"]
+           "<thead><tr><th>Engelska</th><th>Svenska</th><th>Kommentar</th></tr></thead><tbody>"]
     for w in words:
         r = rows[w]
         mark = MARKS[r["coined"]]
-        mark = f' <span class="mark" title="{r["coined"]}">{mark}</span>' if mark else ""
-        li = ' <span class="li" title="used in my LinkedIn post">in</span>' if r["linkedin"] else ""
-        out.append(f"<tr><td>{html.escape(w)}{mark}</td>"
-                   f"<td lang=\"sv\">{html.escape(r['swedish'])}{li}</td>"
+        mark = f' <span class="mark" title="{MARK_TITLES[r["coined"]]}">{mark}</span>' if mark else ""
+        li = ' <span class="li" title="använt i mitt LinkedIn-inlägg">in</span>' if r["linkedin"] else ""
+        out.append(f"<tr><td lang=\"en\">{html.escape(w)}{mark}</td>"
+                   f"<td>{html.escape(r['swedish'])}{li}</td>"
                    f"<td class=\"note\">{html.escape(r['note'])}</td></tr>")
     out.append("</tbody></table></div>")
     return "\n".join(out)
@@ -53,10 +54,10 @@ def main():
     verbed = sum(1 for w in working + done if rows[w]["coined"] == "verbed")
 
     page = f"""<!DOCTYPE html>
-<html lang="en"><head>
+<html lang="sv"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Code's spinner verbs, in Swedish – Workbench</title>
+<title>Claude Codes spinnerverb på svenska – Workbench</title>
 <style>
   body {{ margin: 0; background: #fbfaf7; color: #1d2733;
          font-family: Inter, "Helvetica Neue", Arial, sans-serif; line-height: 1.55; }}
@@ -82,38 +83,39 @@ def main():
 </style>
 </head><body><main>
 <p class="crumbs"><a href="../">Workbench</a></p>
-<h1>Claude Code's spinner verbs, in Swedish</h1>
-<p class="lead">While Claude Code works, a word beside the spinner says what it is doing: <em>Ruminating</em>,
-<em>Lollygagging</em>, <em>Schlepping</em>. When the turn ends, a past-tense word closes it: <em>Brewed for 2m 10s</em>.
-Here is every word, with a Swedish translation. December 2026.</p>
+<h1>Claude Codes spinnerverb på svenska</h1>
+<p class="lead">Medan Claude Code arbetar står ett ord bredvid spinnern som säger vad den håller på med:
+<em lang="en">Ruminating</em>, <em lang="en">Lollygagging</em>, <em lang="en">Schlepping</em>. När Claude är klar
+avslutas svaret med ett ord i preteritum: <em lang="en">Brewed for 2m 10s</em>. Här är alla orden, med svensk
+översättning. December 2026.</p>
 
 <div class="stats">
-<div><strong>{len(working)}</strong><span>working verbs</span></div>
-<div><strong>{len(done)}</strong><span>done verbs</span></div>
-<div><strong>{invented}</strong><span>invented words ✱</span></div>
-<div><strong>{verbed}</strong><span>nouns made verbs °</span></div>
+<div><strong>{len(working)}</strong><span>verb medan Claude arbetar</span></div>
+<div><strong>{len(done)}</strong><span>verb när Claude är klar</span></div>
+<div><strong>{invented}</strong><span>påhittade ord ✱</span></div>
+<div><strong>{verbed}</strong><span>substantiv gjorda till verb °</span></div>
 </div>
 
-<p>The words come from the program itself, not from a fan site: Claude Code version <strong>{html.escape(verbs['version'])}</strong>,
-the npm package <code>{html.escape(verbs['source'].removeprefix('npm '))}</code>, read {html.escape(verbs['extracted'])}.
-The lists are <code>WORKING_VERBS</code> and <code>DONE_VERBS</code> in the binary.</p>
+<p>Orden kommer från själva programmet, inte från en fansajt: Claude Code version <strong>{html.escape(verbs['version'])}</strong>,
+npm-paketet <code>{html.escape(verbs['source'].removeprefix('npm '))}</code>, läst {html.escape(verbs['extracted'])}.
+Listorna heter <code>WORKING_VERBS</code> och <code>DONE_VERBS</code> i binärfilen.</p>
 
-<p>The Swedish working verbs are in present tense, as in <span lang="sv"><em>Claude idisslar</em></span>.
-The done verbs are in past tense. ✱ marks a word that is invented, ° a noun or adjective
-turned into a verb. That classification is mine, not a dictionary's.
-<span class="li">in</span> marks the eight words I used in a LinkedIn post.</p>
+<p>Verben medan Claude arbetar har jag översatt i presens, som i <em>Claude idisslar</em>.
+Verben när Claude är klar står i preteritum. ✱ markerar ett påhittat ord, ° ett substantiv eller adjektiv
+som gjorts till verb. Den indelningen är min egen, inte en ordboks.
+<span class="li">in</span> markerar de åtta ord jag använde i ett LinkedIn-inlägg.</p>
 
-<h2>Working verbs: while Claude works</h2>
+<h2>Working verbs: medan Claude arbetar</h2>
 {table(working, rows)}
 
-<h2>Done verbs: when a turn ends</h2>
+<h2>Done verbs: när Claude är klar</h2>
 {table(done, rows)}
 
-<h2>How the list is kept up to date</h2>
-<p>A GitHub Action runs every week. It reads the latest Claude Code version from npm, takes out the two lists
-and compares them with the lists in the repo. If a word is added or removed, it opens an issue. I then translate
-the new words and update the page.</p>
-<p class="small">Source and scripts: <a href="{REPO}">spinner-verbs on GitHub</a>.
+<h2>Hur listan hålls aktuell</h2>
+<p>En GitHub Action körs varje vecka. Den hämtar senaste versionen av Claude Code från npm, plockar ut de två
+listorna och jämför dem med listorna i repot. Om ett ord har tillkommit eller försvunnit skapar den ett issue.
+Då översätter jag de nya orden och uppdaterar sidan.</p>
+<p class="small">Källa och skript: <a href="{REPO}">spinner-verbs på GitHub</a>.
 <a href="https://kerfors.github.io/">Kerstin Forsberg</a></p>
 </main></body></html>
 """

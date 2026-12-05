@@ -2,9 +2,9 @@
 
 Work in my professional field: clinical trial data, standards and Linked Data. Personal projects, in Swedish, are in [Sidospår](https://kerfors.github.io/sidospar/). [Kerstin Forsberg](https://kerfors.github.io/)
 
-## Claude Code's spinner verbs, in Swedish
+## Claude Code's spinner verbs
 
-The words Claude Code shows while it works, taken from the program itself and translated into Swedish. A weekly check tells me when the list changes. December 2026. In Swedish.
+The words Claude Code shows while it works, taken from the program itself, with Swedish translations. A weekly check tells me when the list changes. December 2026. In Swedish.
 
 - [Claude Codes spinnerverb på svenska](spinner-verbs/)
 

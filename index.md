@@ -4,9 +4,9 @@ Work in my professional field: clinical trial data, standards and Linked Data. P
 
 ## Claude Code's spinner verbs, in Swedish
 
-The words Claude Code shows while it works, taken from the program itself and translated into Swedish. A weekly check tells me when the list changes. December 2026.
+The words Claude Code shows while it works, taken from the program itself and translated into Swedish. A weekly check tells me when the list changes. December 2026. In Swedish.
 
-- [Claude Code's spinner verbs, in Swedish](spinner-verbs/)
+- [Claude Codes spinnerverb på svenska](spinner-verbs/)
 
 ## My LinkedIn as a knowledge graph
 

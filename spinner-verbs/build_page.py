@@ -96,7 +96,7 @@ avslutas svaret med ett ord i dåtid: <em lang="en">Brewed for 2m 10s</em>. Här
 <div><strong>{verbed}</strong><span>substantiv gjorda till verb °</span></div>
 </div>
 
-<p>Orden kommer från själva programmet, inte från en fansajt: Claude Code version <strong>{html.escape(verbs['version'])}</strong>,
+<p>Orden kommer från själva programmet, inte från fansajten <a href="https://verbs-of-claude.pages.dev/all-verbs.html">The Verbs of Claude</a>: Claude Code version <strong>{html.escape(verbs['version'])}</strong>,
 npm-paketet <code>{html.escape(verbs['source'].removeprefix('npm '))}</code>, läst {html.escape(verbs['extracted'])}.
 Listorna heter <code>WORKING_VERBS</code> och <code>DONE_VERBS</code> i binärfilen.</p>
 

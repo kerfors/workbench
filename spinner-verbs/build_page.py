@@ -86,7 +86,7 @@ def main():
 <h1>Claude Codes spinnerverb på svenska</h1>
 <p class="lead">Medan Claude Code arbetar står ett ord bredvid spinnern som säger vad den håller på med:
 <em lang="en">Ruminating</em>, <em lang="en">Lollygagging</em>, <em lang="en">Schlepping</em>. När Claude är klar
-avslutas svaret med ett ord i preteritum: <em lang="en">Brewed for 2m 10s</em>. Här är alla orden, med svensk
+avslutas svaret med ett ord i dåtid: <em lang="en">Brewed for 2m 10s</em>. Här är alla orden, med svensk
 översättning. December 2026.</p>
 
 <div class="stats">
@@ -100,8 +100,8 @@ avslutas svaret med ett ord i preteritum: <em lang="en">Brewed for 2m 10s</em>. 
 npm-paketet <code>{html.escape(verbs['source'].removeprefix('npm '))}</code>, läst {html.escape(verbs['extracted'])}.
 Listorna heter <code>WORKING_VERBS</code> och <code>DONE_VERBS</code> i binärfilen.</p>
 
-<p>Verben medan Claude arbetar har jag översatt i presens, som i <em>Claude idisslar</em>.
-Verben när Claude är klar står i preteritum. ✱ markerar ett påhittat ord, ° ett substantiv eller adjektiv
+<p>Verben medan Claude arbetar har jag översatt i nutid, som i <em>Claude idisslar</em>.
+Verben när Claude är klar står i dåtid. ✱ markerar ett påhittat ord, ° ett substantiv eller adjektiv
 som gjorts till verb. Den indelningen är min egen, inte en ordboks.
 <span class="li">in</span> markerar de åtta ord jag använde i ett LinkedIn-inlägg.</p>
 

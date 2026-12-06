@@ -96,10 +96,6 @@ avslutas svaret med ett ord i dåtid: <em lang="en">Brewed for 2m 10s</em>. Här
 <div><strong>{verbed}</strong><span>substantiv gjorda till verb °</span></div>
 </div>
 
-<p>Orden kommer från själva programmet, inte från fansajten <a href="https://verbs-of-claude.pages.dev/all-verbs.html">The Verbs of Claude</a>: Claude Code version <strong>{html.escape(verbs['version'])}</strong>,
-npm-paketet <code>{html.escape(verbs['source'].removeprefix('npm '))}</code>, läst {html.escape(verbs['extracted'])}.
-Listorna heter <code>WORKING_VERBS</code> och <code>DONE_VERBS</code> i binärfilen.</p>
-
 <p>Verben medan Claude arbetar har jag översatt i nutid, som i <em>Claude idisslar</em>.
 Verben när Claude är klar står i dåtid. ✱ markerar ett påhittat ord, ° ett substantiv eller adjektiv
 som gjorts till verb. Den indelningen är min egen, inte en ordboks.
@@ -110,6 +106,13 @@ som gjorts till verb. Den indelningen är min egen, inte en ordboks.
 
 <h2>Done verbs: när Claude är klar</h2>
 {table(done, rows)}
+
+<h2>Källan</h2>
+<p>Orden kommer från själva programmet: Claude Code version <strong>{html.escape(verbs['version'])}</strong>,
+npm-paketet <code>{html.escape(verbs['source'].removeprefix('npm '))}</code>, läst {html.escape(verbs['extracted'])}.
+Listorna heter <code>WORKING_VERBS</code> och <code>DONE_VERBS</code> i binärfilen.</p>
+<p>Fansajten <a href="https://verbs-of-claude.pages.dev/all-verbs.html">The Verbs of Claude</a> visar orden
+i ett galleri, och en del av dem är illustrerade.</p>
 
 <h2>Hur listan hålls aktuell</h2>
 <p>En GitHub Action körs varje vecka. Den hämtar senaste versionen av Claude Code från npm, plockar ut de två

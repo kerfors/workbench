@@ -41,10 +41,6 @@ avslutas svaret med ett ord i dåtid: <em lang="en">Brewed for 2m 10s</em>. Här
 <div><strong>11</strong><span>substantiv gjorda till verb °</span></div>
 </div>
 
-<p>Orden kommer från själva programmet, inte från fansajten <a href="https://verbs-of-claude.pages.dev/all-verbs.html">The Verbs of Claude</a>: Claude Code version <strong>2.1.337</strong>,
-npm-paketet <code>@anthropic-ai/claude-code-linux-x64</code>, läst 2026-12-05.
-Listorna heter <code>WORKING_VERBS</code> och <code>DONE_VERBS</code> i binärfilen.</p>
-
 <p>Verben medan Claude arbetar har jag översatt i nutid, som i <em>Claude idisslar</em>.
 Verben när Claude är klar står i dåtid. ✱ markerar ett påhittat ord, ° ett substantiv eller adjektiv
 som gjorts till verb. Den indelningen är min egen, inte en ordboks.
@@ -254,6 +250,13 @@ som gjorts till verb. Den indelningen är min egen, inte en ordboks.
 <tr><td lang="en">Sautéed</td><td>fräste</td><td class="note"></td></tr>
 <tr><td lang="en">Worked</td><td>arbetade</td><td class="note"></td></tr>
 </tbody></table></div>
+
+<h2>Källan</h2>
+<p>Orden kommer från själva programmet: Claude Code version <strong>2.1.337</strong>,
+npm-paketet <code>@anthropic-ai/claude-code-linux-x64</code>, läst 2026-12-05.
+Listorna heter <code>WORKING_VERBS</code> och <code>DONE_VERBS</code> i binärfilen.</p>
+<p>Fansajten <a href="https://verbs-of-claude.pages.dev/all-verbs.html">The Verbs of Claude</a> visar orden
+i ett galleri, och en del av dem är illustrerade.</p>
 
 <h2>Hur listan hålls aktuell</h2>
 <p>En GitHub Action körs varje vecka. Den hämtar senaste versionen av Claude Code från npm, plockar ut de två

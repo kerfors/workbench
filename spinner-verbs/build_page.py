@@ -113,6 +113,9 @@ npm-paketet <code>{html.escape(verbs['source'].removeprefix('npm '))}</code>, l�
 Listorna heter <code>WORKING_VERBS</code> och <code>DONE_VERBS</code> i binärfilen.</p>
 <p>Fansajten <a href="https://verbs-of-claude.pages.dev/all-verbs.html">The Verbs of Claude</a> visar orden
 i ett galleri, och en del av dem är illustrerade.</p>
+<p>Ett kuriosum: Claude Code-tillägget för VS Code har en egen, kortare lista. Den har 82 ord och inga
+done verbs. 81 av orden finns också i listan ovan, men ett är nytt: <em lang="en">Sussing</em> (luskar).
+Det gäller både version 2.1.337 och 2.1.347 av tillägget, hämtat från Open VSX.</p>
 
 <h2>Varför listan slutar vid 2.1.337</h2>
 <p>Från version 2.1.339 (7 december 2026) levereras Claude Code som kompilerad bytekod. Orden finns kvar

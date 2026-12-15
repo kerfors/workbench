@@ -4,7 +4,7 @@ Work in my professional field: clinical trial data, standards and Linked Data. P
 
 ## Claude Code's spinner verbs
 
-The words Claude Code shows while it works, taken from the program itself, with Swedish translations. A weekly check tells me when the list changes. December 2026. In Swedish.
+The words Claude Code shows while it works, taken from the program itself, with Swedish translations. The list is from Claude Code 2.1.337, the last version where it can be read out. December 2026. In Swedish.
 
 - [Claude Codes spinnerverb på svenska](spinner-verbs/)
 

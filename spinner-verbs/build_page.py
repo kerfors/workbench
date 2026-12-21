@@ -100,7 +100,8 @@ avslutas svaret med ett ord i dåtid: <em lang="en">Brewed for 2m 10s</em>. Här
 
 <p>Verben medan Claude arbetar har jag översatt i nutid, som i <em>Claude idisslar</em>.
 Verben när Claude är klar står i dåtid. ✱ markerar ett påhittat ord, ° ett substantiv eller adjektiv
-som gjorts till verb. Den indelningen är min egen, inte en ordboks.
+som gjorts till verb. Den indelningen är min egen. Ordböckerna är inte eniga, särskilt inte mellan
+amerikansk och brittisk engelska.
 Kommentaren "använt i LinkedIn-inlägget" markerar de åtta ord jag använde där.</p>
 
 <h2>Working verbs: medan Claude arbetar</h2>

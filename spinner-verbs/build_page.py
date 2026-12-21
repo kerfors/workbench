@@ -39,10 +39,12 @@ def table(words, rows):
         r = rows[w]
         mark = MARKS[r["coined"]]
         mark = f' <span class="mark" title="{MARK_TITLES[r["coined"]]}">{mark}</span>' if mark else ""
-        li = ' <span class="li" title="använt i mitt LinkedIn-inlägg">in</span>' if r["linkedin"] else ""
+        note = r["note"]
+        if r["linkedin"]:
+            note = f"{note}; använt i LinkedIn-inlägget" if note else "använt i LinkedIn-inlägget"
         out.append(f"<tr><td lang=\"en\">{html.escape(w)}{mark}</td>"
-                   f"<td>{html.escape(r['swedish'])}{li}</td>"
-                   f"<td class=\"note\">{html.escape(r['note'])}</td></tr>")
+                   f"<td>{html.escape(r['swedish'])}</td>"
+                   f"<td class=\"note\">{html.escape(note)}</td></tr>")
     out.append("</tbody></table></div>")
     return "\n".join(out)
 
@@ -99,7 +101,7 @@ avslutas svaret med ett ord i dåtid: <em lang="en">Brewed for 2m 10s</em>. Här
 <p>Verben medan Claude arbetar har jag översatt i nutid, som i <em>Claude idisslar</em>.
 Verben när Claude är klar står i dåtid. ✱ markerar ett påhittat ord, ° ett substantiv eller adjektiv
 som gjorts till verb. Den indelningen är min egen, inte en ordboks.
-<span class="li">in</span> markerar de åtta ord jag använde i ett LinkedIn-inlägg.</p>
+Kommentaren "använt i LinkedIn-inlägget" markerar de åtta ord jag använde där.</p>
 
 <h2>Working verbs: medan Claude arbetar</h2>
 {table(working, rows)}
